@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нулевая задача 7-12 · интерактивный тест</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background-color: #e6e9ec;
+            font-family: 'Montserrat', 'Segoe UI', Roboto, sans-serif;
+            color: #1a1f2b;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 0.6rem;
+        }
+
+        .test-container {
+            width: 100%;
+            max-width: 1500px;
+            height: calc(100vh - 1rem);
+            max-height: calc(100vh - 1rem);
+            display: flex;
+            flex-direction: column;
+            background-color: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(2px);
+            border-radius: 22px;
+            padding: 0.9rem 1.4rem 0.7rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid #cfd7de;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: clamp(1.5rem, 3.2vh, 2.4rem);
+            letter-spacing: 1px;
+            text-align: center;
+            line-height: 1.15;
+            flex: 0 0 auto;
+            background: linear-gradient(115deg, #1d2b3a 0%, #3d5a7a 25%, #6a8caf 50%, #3d5a7a 75%, #1d2b3a 100%);
+            background-size: 250% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: titleShimmer 5s ease-in-out infinite, titleFadeIn 0.9s ease-out;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+        }
+
+        @keyframes titleShimmer {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes titleFadeIn {
+            0%   { opacity: 0; transform: translateY(-6px) scale(0.97); letter-spacing: 4px; }
+            100% { opacity: 1; transform: translateY(0) scale(1); letter-spacing: 1px; }
+        }
+
+        .subhead {
+            font-size: clamp(0.9rem, 1.8vh, 1.15rem);
+            font-weight: 500;
+            color: #2e3a48;
+            text-align: center;
+            line-height: 1.35;
+            border-bottom: 1px dashed #b1bdc8;
+            padding-bottom: 0.4rem;
+            margin-bottom: 0.25rem;
+            flex: 0 0 auto;
+        }
+
+        .columns {
+            flex: 1 1 auto;
+            display: flex;
+            gap: 0;
+            min-height: 0;
+            padding: 0.15rem 0;
+        }
+
+        .col {
+            flex: 1 1 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            min-height: 0;
+            min-width: 0;
+            padding: 0 1.1rem;
+        }
+
+        .col:first-child {
+            padding-left: 0.2rem;
+        }
+
+        .col:last-child {
+            padding-right: 0.2rem;
+            border-left: 1.5px dashed #a7b4c1;
+            padding-left: 1.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.05rem, 2.2vh, 1.45rem);
+            font-weight: 600;
+            color: #1c2532;
+            border-left: 5px solid #7f8f9e;
+            padding-left: 0.6rem;
+            line-height: 1.2;
+            margin-bottom: 0.1rem;
+        }
+
+        .rule-line, .formula-line, .ratio-line {
+            font-size: clamp(0.94rem, 1.95vh, 1.32rem);
+            line-height: 1.5;
+            color: #12181f;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.15rem 0.3rem;
+        }
+
+        .text-flow {
+            font-size: clamp(0.94rem, 1.95vh, 1.32rem);
+            line-height: 1.6;
+            color: #12181f;
+            display: inline;
+        }
+
+        .blank {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .blank-select {
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: clamp(0.9rem, 1.85vh, 1.22rem);
+            font-weight: 600;
+            background-color: #f4f7fa;
+            border: 1.5px solid #9baab9;
+            border-radius: 30px;
+            padding: 0.15rem 1.7rem 0.15rem 0.7rem;
+            color: #10141c;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233e4e5e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.55rem center;
+            background-size: 12px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            min-width: 90px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            margin: 0 0.15rem;
+        }
+
+        .blank-select:hover {
+            background-color: #eef3f8;
+            border-color: #6f7e8c;
+        }
+
+        .blank-select:focus {
+            outline: 2px solid #4f6f8f;
+            outline-offset: 1px;
+        }
+
+        .blank-select.correct {
+            background-color: #c8e6c9;
+            border-color: #2e7d32;
+            color: #1e3a1e;
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+        }
+
+        .blank-select.wrong {
+            background-color: #ffcdd2;
+            border-color: #b71c1c;
+            color: #5e1a1a;
+            box-shadow: 0 0 0 2px rgba(183, 28, 28, 0.15);
+        }
+
+        .button-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            padding-top: 0.35rem;
+            flex: 0 0 auto;
+        }
+
+        .btn {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 1.9vh, 1.2rem);
+            padding: 0.45rem 1.7rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background-color: #2e3d4e;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 140px;
+        }
+
+        .btn:hover {
+            background-color: #1f2b38;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn:active {
+            transform: translateY(0px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn.secondary {
+            background-color: #e2e8f0;
+            color: #1e293b;
+            border: 1px solid #acb9c7;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .btn.secondary:hover {
+            background-color: #cdd8e3;
+            color: #0f172a;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .success-message {
+            text-align: center;
+            font-weight: 700;
+            font-size: clamp(1.05rem, 2.4vh, 1.5rem);
+            color: #145c28;
+            background: linear-gradient(135deg, #e6f6ea 0%, #d4efdb 100%);
+            padding: 0.6rem 1.2rem;
+            border-radius: 16px;
+            margin: 0.3rem 0;
+            position: relative;
+            letter-spacing: 0.2px;
+            border: 2px solid #6fbf7f;
+            overflow: hidden;
+            flex: 0 0 auto;
+            animation: successPulseOnce 1.6s ease-out 1, borderGlow 2.5s linear infinite;
+        }
+
+        .success-message::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 16px;
+            padding: 2px;
+            background: linear-gradient(120deg, #6fbf7f, #f5d76e, #6fbf7f, #7fc7e0, #6fbf7f);
+            background-size: 300% 300%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: borderFlow 3s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes successPulseOnce {
+            0%   { transform: scale(1); }
+            40%  { transform: scale(1.06); }
+            70%  { transform: scale(0.99); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes borderGlow {
+            0%   { box-shadow: 0 0 0 0 rgba(111, 191, 127, 0.5); }
+            50%  { box-shadow: 0 0 14px 2px rgba(111, 191, 127, 0.45); }
+            100% { box-shadow: 0 0 0 0 rgba(111, 191, 127, 0.5); }
+        }
+
+        @keyframes borderFlow {
+            0%   { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        .footer-note {
+            text-align: right;
+            font-size: clamp(0.55rem, 1.1vh, 0.8rem);
+            color: #5f6e7e;
+            letter-spacing: 0.3px;
+            font-weight: 500;
+            flex: 0 0 auto;
+            padding-top: 0.2rem;
+        }
+
+        @media print {
+            html, body {
+                height: auto;
+                overflow: visible;
+                background: white;
+                padding: 0;
+                display: block;
+            }
+
+            .test-container {
+                box-shadow: none;
+                border: none;
+                background: white;
+                padding: 0.18in 0.28in;
+                max-width: 100%;
+                width: 100%;
+                height: auto;
+                max-height: none;
+                border-radius: 0;
+                overflow: visible;
+                display: block;
+            }
+
+            .subhead {
+                display: none !important;
+            }
+
+            h1 {
+                font-size: 15pt;
+                margin: 0 0 6pt;
+                -webkit-text-fill-color: #1d2b3a;
+                color: #1d2b3a;
+                background: none;
+                animation: none;
+                letter-spacing: 1px;
+            }
+
+            .columns {
+                display: flex;
+                gap: 0;
+            }
+
+            .col {
+                justify-content: flex-start;
+                gap: 0;
+            }
+
+            .col:last-child {
+                border-left: 1px dashed #999;
+                padding-left: 12pt;
+            }
+
+            h2 {
+                font-size: 11.5pt;
+                margin: 7pt 0 3pt;
+                border-left: 3px solid #7f8f9e;
+                padding-left: 5pt;
+            }
+
+            .rule-line, .formula-line, .ratio-line, .text-flow {
+                font-size: 9.6pt;
+                line-height: 1.4;
+                margin: 1.5pt 0;
+            }
+
+            .blank-select {
+                background: white !important;
+                border: 1px solid #777 !important;
+                box-shadow: none;
+                color: black;
+                appearance: auto;
+                background-image: none;
+                padding: 0.05rem 0.2rem;
+                border-radius: 3px;
+                font-weight: 500;
+                font-size: 9.6pt;
+                min-width: 0;
+                margin: 0 2pt;
+            }
+
+            .blank-select.correct,
+            .blank-select.wrong {
+                background: white !important;
+                border-color: #777 !important;
+                color: black !important;
+                box-shadow: none;
+            }
+
+            .button-panel,
+            .success-message {
+                display: none !important;
+            }
+
+            .footer-note {
+                display: block;
+                font-size: 6.5pt;
+                text-align: right;
+                margin-top: 10pt;
+            }
+        }
+
+        @media (max-width: 700px) {
+            html, body { overflow: auto; height: auto; }
+            body { padding: 0.4rem; display: block; }
+            .test-container { height: auto; max-height: none; padding: 0.7rem; border-radius: 14px; }
+            .columns { flex-direction: column; gap: 0.5rem; }
+            .col { justify-content: flex-start; gap: 0.3rem; padding: 0; }
+            .col:last-child { border-left: none; border-top: 1.5px dashed #a7b4c1; padding-top: 0.6rem; padding-left: 0; }
+            .btn { min-width: 100px; padding: 0.4rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="test-container" id="testContainer">
+    <h1>НУЛЕВАЯ ЗАДАЧА 7-12</h1>
+    <div class="subhead">
+        Эта задача поможет вам решить ДЗ! Можно решать несколько раз, пока не получится.
+    </div>
+
+    <div class="columns">
+        <!-- ЛЕВЫЙ СТОЛБЕЦ: ПРАВИЛА ПЕРЕВОДА + ФОРМУЛЫ -->
+        <div class="col">
+            <h2>Правила перевода в СИ</h2>
+            <div class="rule-line">
+                Чтобы перевести граммы в килограммы, надо значение
+                <span class="blank"><select class="blank-select" data-correct="разделить"><option value="">—</option><option>разделить</option><option>умножить</option></select></span>
+                на
+                <span class="blank"><select class="blank-select" data-correct="1000"><option value="">—</option><option>1000</option><option>100</option><option>10</option><option>1 000 000</option></select></span>.
+            </div>
+            <div class="rule-line">
+                Чтобы перевести килограммы в граммы, надо значение
+                <span class="blank"><select class="blank-select" data-correct="умножить"><option value="">—</option><option>умножить</option><option>разделить</option></select></span>
+                на
+                <span class="blank"><select class="blank-select" data-correct="1000"><option value="">—</option><option>1000</option><option>100</option><option>10</option><option>1 000 000</option></select></span>.
+            </div>
+            <div class="rule-line">
+                Чтобы перевести кН в Н, надо значение
+                <span class="blank"><select class="blank-select" data-correct="умножить"><option value="">—</option><option>умножить</option><option>разделить</option></select></span>
+                на
+                <span class="blank"><select class="blank-select" data-correct="1000"><option value="">—</option><option>1000</option><option>100</option><option>10</option><option>1 000 000</option></select></span>.
+            </div>
+            <div class="rule-line">
+                Чтобы перевести см в м, надо значение
+                <span class="blank"><select class="blank-select" data-correct="разделить"><option value="">—</option><option>разделить</option><option>умножить</option></select></span>
+                на
+                <span class="blank"><select class="blank-select" data-correct="100"><option value="">—</option><option>100</option><option>10</option><option>1000</option><option>1 000 000</option></select></span>.
+            </div>
+            <div class="rule-line">
+                Чтобы перевести литры в кубические метры, надо значение
+                <span class="blank"><select class="blank-select" data-correct="разделить"><option value="">—</option><option>разделить</option><option>умножить</option></select></span>
+                на
+                <span class="blank"><select class="blank-select" data-correct="1000"><option value="">—</option><option>1000</option><option>100</option><option>10</option><option>1 000 000</option></select></span>.
+            </div>
+            <div class="rule-line">
+                Чтобы перевести миллилитры в кубические метры, надо значение
+                <span class="blank"><select class="blank-select" data-correct="разделить"><option value="">—</option><option>разделить</option><option>умножить</option></select></span>
+                на
+                <span class="blank"><select class="blank-select" data-correct="1 000 000"><option value="">—</option><option>1 000 000</option><option>1 000</option><option>100</option><option>10</option></select></span>.
+            </div>
+            <div class="rule-line">
+                Вес в СИ измеряется в
+                <span class="blank"><select class="blank-select" data-correct="Н"><option value="">—</option><option>Н</option><option>кг</option><option>г</option><option>кН</option></select></span>.
+            </div>
+
+            <h2>Формулы</h2>
+            <div class="formula-line">
+                Для определения ускорения свободного падения g надо
+                <span class="blank"><select class="blank-select" data-correct="силу тяжести"><option value="">—</option><option>силу тяжести</option><option>массу</option></select></span>
+                <span class="blank"><select class="blank-select" data-correct="разделить"><option value="">—</option><option>разделить</option><option>умножить</option></select></span>
+                на
+                <span class="blank"><select class="blank-select" data-correct="массу"><option value="">—</option><option>массу</option><option>силу тяжести</option></select></span>.
+            </div>
+            <div class="formula-line">
+                Для определения массы тела m надо
+                <span class="blank"><select class="blank-select" data-correct="силу тяжести"><option value="">—</option><option>силу тяжести</option><option>массу</option></select></span>
+                <span class="blank"><select class="blank-select" data-correct="разделить"><option value="">—</option><option>разделить</option><option>умножить</option></select></span>
+                на
+                <span class="blank"><select class="blank-select" data-correct="ускорение свободного падения"><option value="">—</option><option>ускорение свободного падения</option><option>силу тяжести</option></select></span>.
+            </div>
+            <div class="formula-line">
+                Для определения силы тяжести Fт надо массу тела m
+                <span class="blank"><select class="blank-select" data-correct="умножить"><option value="">—</option><option>умножить</option><option>разделить</option></select></span>
+                на ускорение свободного падения g.
+            </div>
+            <div class="formula-line">
+                В состоянии покоя или равномерного движения вес тела Р
+                <span class="blank"><select class="blank-select" data-correct="равен"><option value="">—</option><option>равен</option><option>не равен</option></select></span>
+                силе тяжести Fт.
+            </div>
+            <div class="formula-line">
+                Массу тела можно определить по формуле:
+                <span class="blank"><select class="blank-select" data-correct="m=ρ∙V"><option value="">—</option><option>m=ρ∙V</option><option>m=ρ/V</option><option>m=V/ρ</option></select></span>.
+            </div>
+        </div>
+
+        <!-- ПРАВЫЙ СТОЛБЕЦ: ФОРМУЛЫ (ПРОДОЛЖЕНИЕ) + ГРАВИТАЦИЯ + ГРАФИК -->
+        <div class="col">
+            <h2>Формулы (продолжение)</h2>
+            <div class="formula-line">
+                Для определения силы упругости Fупр надо жёсткость пружины k
+                <span class="blank"><select class="blank-select" data-correct="умножить"><option value="">—</option><option>умножить</option><option>разделить</option></select></span>
+                на растяжение х.
+            </div>
+            <div class="formula-line">
+                Если тело, подвешенное на пружине, находится в состоянии равновесия, то
+                <span class="blank"><select class="blank-select" data-correct="Fт=Fу"><option value="">—</option><option>Fт=Fу</option><option>Fт&gt;Fу</option><option>Fу&gt;Fт</option></select></span>.
+            </div>
+            <div class="formula-line">
+                По формуле V=a∙b∙c можно определить объём
+                <span class="blank"><select class="blank-select" data-correct="параллелепипеда"><option value="">—</option><option>параллелепипеда</option><option>шара</option><option>цилиндра</option><option>полусферы</option></select></span>.
+            </div>
+
+            <h2>Гравитационные характеристики</h2>
+            <div class="formula-line">
+                Сила тяжести
+                <span class="blank"><select class="blank-select" data-correct="прямо"><option value="">—</option><option>прямо</option><option>обратно</option></select></span>
+                пропорционально зависит от массы тела.
+            </div>
+            <div class="formula-line">
+                Чем больше масса гравитационно взаимодействующих тел, тем
+                <span class="blank"><select class="blank-select" data-correct="больше"><option value="">—</option><option>больше</option><option>меньше</option></select></span>
+                сила тяготения между ними.
+            </div>
+            <div class="text-flow">
+                Чем больше расстояние между телами, тем <select class="blank-select" data-correct="меньше"><option value="">—</option><option>меньше</option><option>больше</option></select> сила тяготения между ними.
+            </div>
+            <div class="text-flow">
+                Ускорение свободного падения <select class="blank-select" data-correct="неодинаково"><option value="">—</option><option>неодинаково</option><option>одинаково</option></select> на всех телах Солнечной системы.
+            </div>
+            <div class="formula-line">
+                Сила тяжести действует
+                <span class="blank"><select class="blank-select" data-correct="на все тела"><option value="">—</option><option>на все тела</option><option>только на падающие тела</option><option>только на тела, лежащие на земле</option><option>только на тела, закреплённые на высоте</option></select></span>.
+            </div>
+
+            <h2>Определение ускорения свободного падения по графику</h2>
+            <div class="text-flow">
+                Для расчёта g надо выбрать одну любую удобную не нулевую точку, определить для неё значения силы тяжести и массы и <select class="blank-select" data-correct="разделить"><option value="">—</option><option>разделить</option><option>умножить</option></select> <select class="blank-select" data-correct="силу тяжести"><option value="">—</option><option>силу тяжести</option><option>массу</option></select> на <select class="blank-select" data-correct="массу"><option value="">—</option><option>массу</option><option>силу тяжести</option></select>.
+            </div>
+        </div>
+    </div>
+
+    <div class="success-message hidden" id="successMsg">🎉 Отлично, верное решение! Оставьте открытым решение (или распечатайте скрин) и приступайте к ДЗ.</div>
+
+    <div class="button-panel" id="buttonPanel">
+        <button class="btn" id="checkBtn">✓ Проверить</button>
+        <button class="btn secondary" id="resetBtn">↺ Сброс</button>
+    </div>
+
+    <div class="button-panel hidden" id="successButtons">
+        <button class="btn" id="printBtn">🖨 Печать</button>
+        <button class="btn secondary" id="resetSuccessBtn">↺ Сброс</button>
+    </div>
+
+    <div class="footer-note">АлексеЕВа</div>
+</div>
+
+<script>
+    (function() {
+        const selects = Array.from(document.querySelectorAll('.blank-select'));
+        const successMsg = document.getElementById('successMsg');
+        const buttonPanel = document.getElementById('buttonPanel');
+        const successButtons = document.getElementById('successButtons');
+        const checkBtn = document.getElementById('checkBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const resetSuccessBtn = document.getElementById('resetSuccessBtn');
+        const printBtn = document.getElementById('printBtn');
+
+        selects.forEach(select => {
+            const options = Array.from(select.options);
+            const placeholder = options[0];
+            const rest = options.slice(1);
+            for (let i = rest.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [rest[i], rest[j]] = [rest[j], rest[i]];
+            }
+            select.innerHTML = '';
+            select.appendChild(placeholder);
+            rest.forEach(opt => select.appendChild(opt));
+        });
+
+        function checkAll() {
+            let allFilled = true;
+            let allCorrect = true;
+
+            selects.forEach(select => {
+                const selectedValue = select.value;
+                const correctValue = select.dataset.correct;
+                select.classList.remove('correct', 'wrong');
+
+                if (!selectedValue) {
+                    allFilled = false;
+                    allCorrect = false;
+                    return;
+                }
+
+                if (selectedValue === correctValue) {
+                    select.classList.add('correct');
+                } else {
+                    select.classList.add('wrong');
+                    allCorrect = false;
+                }
+            });
+
+            if (allFilled && allCorrect) {
+                successMsg.classList.remove('hidden');
+                buttonPanel.classList.add('hidden');
+                successButtons.classList.remove('hidden');
+                successMsg.style.animation = 'none';
+                void successMsg.offsetWidth;
+                successMsg.style.animation = '';
+            } else {
+                successMsg.classList.add('hidden');
+                if (!successButtons.classList.contains('hidden')) {
+                    successButtons.classList.add('hidden');
+                    buttonPanel.classList.remove('hidden');
+                }
+            }
+        }
+
+        function resetAll() {
+            selects.forEach(select => {
+                select.value = '';
+                select.classList.remove('correct', 'wrong');
+            });
+            successMsg.classList.add('hidden');
+            buttonPanel.classList.remove('hidden');
+            successButtons.classList.add('hidden');
+        }
+
+        checkBtn.addEventListener('click', checkAll);
+        resetBtn.addEventListener('click', resetAll);
+        resetSuccessBtn.addEventListener('click', resetAll);
+
+        selects.forEach(select => {
+            select.addEventListener('change', function() {
+                this.classList.remove('correct', 'wrong');
+                if (!successMsg.classList.contains('hidden')) {
+                    successMsg.classList.add('hidden');
+                    successButtons.classList.add('hidden');
+                    buttonPanel.classList.remove('hidden');
+                }
+            });
+        });
+
+        printBtn.addEventListener('click', function() {
+            buttonPanel.classList.add('hidden');
+            successButtons.classList.add('hidden');
+            window.print();
+            setTimeout(() => {
+                if (!successMsg.classList.contains('hidden')) {
+                    successButtons.classList.remove('hidden');
+                    buttonPanel.classList.add('hidden');
+                } else {
+                    successButtons.classList.remove('hidden');
+                    buttonPanel.classList.add('hidden');
+                }
+            }, 400);
+        });
+
+        resetAll();
+    })();
+</script>
+</body>
+</html>
